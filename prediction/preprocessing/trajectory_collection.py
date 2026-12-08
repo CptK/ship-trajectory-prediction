@@ -1,3 +1,4 @@
+from typing import Callable
 from datetime import datetime, timedelta
 from multiprocessing import Pool, cpu_count
 
@@ -90,6 +91,12 @@ def _load_and_build_single(
     """
     print(f"Loading and building trajectories for {date}")
     df = load_data(date)
+    min_lat, min_lon = 28, -91
+    max_lat, max_lon = 29.5, -88.5
+    df = df[df['LAT'] > min_lat]
+    df = df[df['LAT'] < max_lat]
+    df = df[df['LON'] > min_lon]
+    df = df[df['LON'] < max_lon]
     return build_trajectories(df, min_points, vessel_groups, verbose)
 
 
